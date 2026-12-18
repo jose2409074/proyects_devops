@@ -1,4 +1,17 @@
-- name: Checkout code
+name: Run Tests
+
+"on": [push, pull_request]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
         uses: actions/checkout@v4
       - name: Setup Python
         uses: actions/setup-python@v5
